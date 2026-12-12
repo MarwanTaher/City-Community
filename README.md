@@ -1,13 +1,52 @@
 # On Our Block
 
-A neighborhood app where residents lend tools, find paid help, and organize events with local venues and performers. People can participate at building, street, or neighborhood level and choose an audience for each post.
+A local, interactive neighborhood bulletin for borrowing tools, finding paid help and organizing events. Explore Oakwood as eight fictional residents, organizers and service providers. The app starts with two buildings on Maple Street, a café show two pledges away from confirmation, and a neighbor profile with a thank-you and a verified service review.
 
-## Implementation plan
+![The neighborhood bulletin on desktop](docs/desktop.webp)
 
-Start with the [pilot implementation plan](IMPLEMENTATION_PLAN.md). This repository contains the product and engineering plan. The first implementation milestone is a private feed with tested community boundaries.
+## Run the demo
 
-## Three pilot journeys
+Install Node.js 24 and run these commands from the repository root.
 
-- A neighbor requests a drill, accepts a free offer, arranges a lobby handoff, marks the tool returned, and sends a thank-you.
-- A resident requests shelf fitting, accepts a written quote, approves any change, and reviews the completed service.
-- A café and a pianist commit to a jazz night. Residents pledge seats, the event confirms when its conditions are met, and attendees receive updates in the app.
+~~~sh
+npm ci
+npm run dev
+~~~
+
+Open **http://127.0.0.1:3000**. The first request creates and seeds a local SQLite database at `.demo/community.sqlite`. Changes survive refreshes and server restarts. The app and artwork work locally after package installation. To restore the fixtures, stop the server, run `npm run db:reset`, then restart it.
+
+Use the avatar at the top right to switch demo identities. The default resident is Alex Morgan. The phone menu contains the feed, communities, inbox, profile and community shortcuts. [See the mobile interface](docs/mobile.webp).
+
+## Try three journeys
+
+| Journey | Try it |
+|---|---|
+| Borrow a drill | As Alex, open Priya’s drill request and offer a loan. Switch to Priya and accept it. As Alex, enter handoff details and start the agreement. As Priya, mark it returned. Alex confirms completion. Priya can send a thank-you that Alex approves on his profile. |
+| Hire a neighbor | As Maya Chen, open Sam’s shelf-fitting post and quote a price in PLN. Switch to Sam Reed to accept. Try proposing and declining a change, then start the work as Maya, propose completion and confirm as Sam. Sam can leave one paid-work review. |
+| Confirm an event | Open Jazz in the courtyard as Alex and pledge. Switch to Robin Ellis and pledge the sixth seat. The event confirms and attendees receive inbox updates. Juniper Café or Leo Rossi can cancel the event. |
+
+Visit Maya’s profile from her feed card to see the separate thank-yous and paid reviews. Use **Request to message**, switch to Maya, and accept in Inbox. Communities lets residents propose a group or redeem a one-time invitation. Robin is the demo steward for proposals, invitation codes and private reports.
+
+## Implementation and verification
+
+Next.js App Router, React, TypeScript, Lucide icons and Node’s built-in SQLite driver. The server validates community membership and agreement participation and applies mutations within SQLite transactions. Demo sessions use HTTP-only cookies. A browser can deliberately switch to any fictional identity. Keep this mode bound to loopback and use synthetic data.
+
+~~~sh
+npm run check
+npx playwright install chromium
+npm run test:e2e
+~~~
+
+The check command runs TypeScript, database workflow tests and a production build. Playwright starts the built app on port 3218 using its own resettable test database. Set `DEMO_CHROMIUM` to an installed Chromium executable if needed. CI runs both commands.
+
+| Location | Responsibility |
+|---|---|
+| src/app/page.tsx and style.css | Responsive feed, audience selection, post details, profiles, agreements and inbox |
+| src/app/api/demo/route.ts | Local-only HTTP boundary, demo identity selection and state refresh |
+| src/lib/schema.ts and seed.ts | Schema and deterministic fictional relationships |
+| src/lib/actions.ts and database.ts | Transactional workflows, audience checks and visible data |
+| tests | Workflow and browser coverage |
+
+## Path to a resident pilot
+
+The [implementation plan](IMPLEMENTATION_PLAN.md) describes the broader PostgreSQL/Supabase pilot. This demo uses SQLite and an identity switcher to make multi-person scenarios reproducible on one computer. Hosted authentication and MFA, production moderation and appeals staffing, backups and deletion policies, private file uploads and payment processing are outside the local demo. Payments are recorded as quotes only.

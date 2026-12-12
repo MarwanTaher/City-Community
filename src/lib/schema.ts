@@ -1,0 +1,21 @@
+export const schema = `
+CREATE TABLE people(id INTEGER PRIMARY KEY, name TEXT NOT NULL, initials TEXT, bio TEXT, color TEXT);
+CREATE TABLE groups_(id INTEGER PRIMARY KEY, name TEXT UNIQUE, level TEXT, parent INTEGER);
+CREATE TABLE membership(person INTEGER REFERENCES people, space INTEGER REFERENCES groups_, PRIMARY KEY(person,space));
+CREATE TABLE posts(id INTEGER PRIMARY KEY, author INTEGER REFERENCES people, space INTEGER REFERENCES groups_, kind TEXT, title TEXT, body TEXT, created TEXT, status TEXT DEFAULT 'Open', capacity INTEGER DEFAULT 0, threshold INTEGER DEFAULT 0, venue INTEGER REFERENCES people, performer INTEGER REFERENCES people, deadline TEXT, root INTEGER REFERENCES posts);
+CREATE TABLE pledges(post INTEGER REFERENCES posts, person INTEGER REFERENCES people, PRIMARY KEY(post,person));
+CREATE TABLE offers(id INTEGER PRIMARY KEY, post INTEGER REFERENCES posts, person INTEGER REFERENCES people, terms TEXT, price INTEGER, status TEXT DEFAULT 'Pending', UNIQUE(post,person));
+CREATE TABLE agreements(id INTEGER PRIMARY KEY, post INTEGER UNIQUE REFERENCES posts, helper INTEGER REFERENCES people, terms TEXT, price INTEGER, status TEXT, proposal TEXT, proposed_by INTEGER, proposed_price INTEGER, pickup TEXT);
+CREATE TABLE revisions(id INTEGER PRIMARY KEY, agreement INTEGER REFERENCES agreements, terms TEXT, price INTEGER);
+CREATE TABLE notes(id INTEGER PRIMARY KEY, post INTEGER REFERENCES posts, author INTEGER REFERENCES people, body TEXT);
+CREATE TABLE messages(id INTEGER PRIMARY KEY, agreement INTEGER REFERENCES agreements, author INTEGER REFERENCES people, body TEXT);
+CREATE TABLE notices(id INTEGER PRIMARY KEY, person INTEGER REFERENCES people, post INTEGER REFERENCES posts, label TEXT);
+CREATE TABLE feedback(id INTEGER PRIMARY KEY, post INTEGER UNIQUE REFERENCES posts, author INTEGER REFERENCES people, recipient INTEGER REFERENCES people, body TEXT, stars INTEGER, approved INTEGER, service TEXT);
+CREATE TABLE blocks(person INTEGER, other INTEGER, PRIMARY KEY(person,other));
+CREATE TABLE reports(id INTEGER PRIMARY KEY, author INTEGER, post INTEGER, reason TEXT, status TEXT DEFAULT 'Open');
+CREATE TABLE contacts(id INTEGER PRIMARY KEY, sender INTEGER REFERENCES people, recipient INTEGER REFERENCES people, state TEXT DEFAULT 'Pending', UNIQUE(sender,recipient));
+CREATE TABLE direct_messages(id INTEGER PRIMARY KEY, thread INTEGER REFERENCES contacts, author INTEGER REFERENCES people, body TEXT);
+CREATE TABLE invites(code TEXT PRIMARY KEY,space INTEGER REFERENCES groups_,expires TEXT,used INTEGER REFERENCES people);
+CREATE TABLE sessions(token TEXT PRIMARY KEY, person INTEGER REFERENCES people);
+CREATE TABLE proposals(id INTEGER PRIMARY KEY,author INTEGER,parent INTEGER,name TEXT,status TEXT DEFAULT 'Pending');
+`;
