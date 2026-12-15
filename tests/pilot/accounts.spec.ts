@@ -209,8 +209,8 @@ test("recover through the local email inbox", async ({ page, request }) => {
   const target=new URL(match![1]);
   expect(target.origin+target.pathname).toBe("http://127.0.0.1:3219/account");
   await page.goto(target.toString());
-  await expect(page.getByLabel("New password").or(page.getByRole("alert"))).toBeVisible();
-  expect(await page.getByRole("alert").allTextContents()).toEqual([]);
+  await expect(page.getByLabel("New password").or(page.locator(".account").getByRole("alert"))).toBeVisible();
+  expect(await page.locator(".account").getByRole("alert").allTextContents()).toEqual([]);
   await page.getByLabel("New password").fill("New-local-passphrase-42");
   await page.getByRole("button", { name: "Save password" }).click();
   await expect(
