@@ -34,6 +34,8 @@ test("real sessions isolate buildings, concurrent redemption and move-out", asyn
     sam = await account("sam"),
     jess = await account("jess"),
     admin = await account("operator");
+  const registration = await sam.client.auth.signUp({email:"outside@oakwood.test",password});
+  expect(registration.error?.message).toMatch(/signup|sign.?up|registration/i);
   const bulletin = async (token: string, extra = {}) =>
     request.get("/api/demo", {
       headers: { authorization: "Bearer " + token, ...extra },
