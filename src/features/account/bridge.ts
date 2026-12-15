@@ -17,6 +17,8 @@ export async function pilotBulletin(req: NextRequest, write: boolean) {
   if (!url || !key)
     return reply({ error: "Pilot configuration unavailable." }, 503);
   const actor = req.headers.get("x-block-actor");
+  if (actor && (!Number.isSafeInteger(Number(actor)) || Number(actor) < 1))
+    return reply({ error: "Invalid acting identity." }, 400);
   const client = createClient(url, key, {
     global: { headers: { Authorization: token } },
     auth: { persistSession: false, autoRefreshToken: false },
@@ -38,7 +40,22 @@ export async function pilotBulletin(req: NextRequest, write: boolean) {
     return reply({ error: "Manage access in your account workspace." }, 403);
   // Membership belongs to PostgreSQL. Rebuild the acting identity's local projection on every request.
   // Use a separate bulletin database so switching fictional identities cannot touch authenticated records.
-  const db = openDB(resolve(".demo", "pilot-bulletin.sqlite"));
+  if (
+    input.action === "contact" &&
+    ![...w.neighbors, ...w.directory].some((p) => p.id === Number(input.to))
+  )
+    return reply(
+      { error: "Choose a neighbor or organization in a shared community." },
+      403,
+    );
+  const db = openDB(
+    resolve(
+      ".demo",
+      process.env.PILOT_E2E === "1"
+        ? "pilot-e2e.sqlite"
+        : "pilot-bulletin.sqlite",
+    ),
+  );
   try {
     const identity = w.actor?.id ?? w.user.id;
     const people = [

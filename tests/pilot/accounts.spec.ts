@@ -1,9 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
-import { existsSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!,
   key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+test.beforeAll(() => {
+  for (const suffix of ["", "-wal", "-shm"])
+    rmSync(".demo/pilot-e2e.sqlite" + suffix, { force: true });
+});
 const password = "Oakwood-local-42!";
 async function login(page: Page, name: string) {
   await page.goto("/account");
@@ -48,6 +52,40 @@ test("real sessions isolate buildings, concurrent redemption and move-out", asyn
       (p: { id: number }) => p.id === 2,
     ),
   ).toBe(false);
+  const action = (token: string, data: object) =>
+    request.post("/api/demo", {
+      headers: { authorization: "Bearer " + token, "x-demo-action": "1" },
+      data,
+    });
+  const privateText = "Alex’s private resident conversation";
+  const requestResult = await action(alex.token, { action: "contact", to: 8 });
+  expect(requestResult.ok()).toBe(true);
+  const thread = (await requestResult.json()).contacts.find(
+    (c: { recipient: number }) => c.recipient === 8,
+  );
+  expect(
+    (await action(sam.token, { action: "allowContact", id: thread.id })).ok(),
+  ).toBe(true);
+  expect(
+    (
+      await action(alex.token, {
+        action: "direct",
+        id: thread.id,
+        body: privateText,
+      })
+    ).ok(),
+  ).toBe(true);
+  expect(
+    (await (await bulletin(alex.token)).json()).direct.some(
+      (m: { body: string }) => m.body === privateText,
+    ),
+  ).toBe(true);
+  const cafe = await (
+    await bulletin(alex.token, { "x-block-actor": "4" })
+  ).json();
+  expect(cafe.person).toBe(4);
+  expect(cafe.direct).toHaveLength(0);
+  expect(cafe.contacts).toHaveLength(0);
   const issue = await admin.client.rpc("community_access", {
     command: "issue",
     payload: { community: 3 },

@@ -88,7 +88,7 @@ function apply(db: DB, me: number, i: Input) {
     return;
   }
   if (action === "contact") {
-    const to = integer(i.to, 1, 8);
+    const to = integer(i.to, 1, 2147483647);
     check(
       to !== me && one(db, "SELECT id FROM people WHERE id=?", to),
       "Choose a neighbor.",
