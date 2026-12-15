@@ -106,12 +106,14 @@ export default function Account() {
       return;
     }
     let live = true;
-    (async () => {
+    const openAccount = async () => {
       try {
         const token = new URLSearchParams(location.hash.slice(1)).get(
           "recovery_token",
         );
         if (token) {
+          E("");
+          M("");
           history.replaceState(null, "", "/account");
           const { error } = await authClient().auth.verifyOtp({
             token_hash: token,
@@ -133,8 +135,11 @@ export default function Account() {
       } finally {
         if (live) readySet(true);
       }
-    })();
+    };
+    void openAccount();
+    window.addEventListener("hashchange", openAccount);
     return () => {
+      window.removeEventListener("hashchange", openAccount);
       live = false;
     };
   }, []);
