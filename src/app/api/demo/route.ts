@@ -6,6 +6,7 @@ import {
   createSession,
   run,
 } from "../../../lib/database";
+import { pilotBulletin } from "../../../features/account/bridge";
 import { mutate } from "../../../lib/actions";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,6 +20,8 @@ function local(req: NextRequest) {
   );
 }
 async function handle(req: NextRequest, write: boolean) {
+  if (process.env.NEXT_PUBLIC_ACCOUNT_MODE === "pilot")
+    return pilotBulletin(req, write);
   if (!local(req))
     return NextResponse.json({ error: "Local demo only." }, { status: 403 });
   const db = openDB();

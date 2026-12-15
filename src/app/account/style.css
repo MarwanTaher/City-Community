@@ -1,0 +1,78 @@
+.account {
+  max-width: 760px;
+  margin: auto;
+  padding: 2rem 1.2rem 5rem;
+}
+.account header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+  margin-bottom: 1.6rem;
+}
+.account a {
+  color: var(--green);
+}
+.account fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.account h1 {
+  font-size: clamp(2.4rem, 7vw, 3.8rem);
+  margin: 0.5rem 0 1rem;
+}
+.account h2 {
+  font-size: 1.8rem;
+}
+.account section {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  padding: 1.25rem;
+  border-radius: 14px;
+  margin: 1.2rem 0;
+}
+.account form,
+.account label {
+  display: grid;
+  gap: 0.45rem;
+}
+.account form {
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+.account input,
+.account select {
+  padding: 0.68rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: white;
+  max-width: 100%;
+}
+.account form button {
+  justify-self: start;
+}
+.account article {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+  margin-top: 0.65rem;
+}
+.account label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.account output {
+  overflow-wrap: anywhere;
+}
+.account .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.accountStatus:empty {
+  display: none;
+}

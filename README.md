@@ -4,6 +4,10 @@ A local, interactive neighborhood bulletin for borrowing tools, finding paid hel
 
 ![The neighborhood bulletin on desktop](docs/desktop.webp)
 
+## Resident accounts and business profiles
+
+Steps 2 and 3 are available in the [authenticated local pilot](docs/accounts.md). This mode provides email sign-in and recovery, revocable building memberships, proposal review, editable resident profiles and delegated business accounts. For the original switchable-identity demo, use the commands below.
+
 ## Run the demo
 
 Install Node.js 24 and run these commands from the repository root.

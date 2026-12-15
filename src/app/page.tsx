@@ -1,4 +1,5 @@
 "use client";
+import { pilot, bulletinFetch } from "../features/account/client";
 import {
   useEffect,
   useRef,
@@ -208,7 +209,7 @@ export default function Page() {
     [mobile, N] = useState(false);
   const pending = useRef(false);
   useEffect(() => {
-    fetch("/api/demo", { cache: "no-store" })
+    bulletinFetch({ cache: "no-store" })
       .then(async (r) => {
         const data = await r.json();
         if (!r.ok) throw Error(data.error);
@@ -242,7 +243,7 @@ export default function Page() {
     B(true);
     Err("");
     try {
-      const r = await fetch("/api/demo", {
+      const r = await bulletinFetch({
         method: "POST",
         headers: { "Content-Type": "application/json", "x-demo-action": "1" },
         body: JSON.stringify(payload),
@@ -743,7 +744,9 @@ export default function Page() {
           <div className="headEnd">
             <button
               className="identity"
-              onClick={() => show({ type: "switch" })}
+              onClick={() =>
+                pilot ? location.assign("/account") : show({ type: "switch" })
+              }
             >
               <Avatar p={me} />
               <span>{me.name}</span>
@@ -797,9 +800,14 @@ export default function Page() {
             ))}
           </div>
           <div className="demo">
-            <small>LOCAL DEMO</small>
-            <button onClick={() => show({ type: "switch" })}>
-              Switch resident <ArrowRight size={14} />
+            <small>{pilot ? "ACCOUNT" : "LOCAL DEMO"}</small>
+            <button
+              onClick={() =>
+                pilot ? location.assign("/account") : show({ type: "switch" })
+              }
+            >
+              {pilot ? "Account & identities" : "Switch resident"}{" "}
+              <ArrowRight size={14} />
             </button>
           </div>
         </aside>
@@ -926,7 +934,11 @@ export default function Page() {
               </div>
               <button
                 className="secondary"
-                onClick={() => show({ type: "proposal" })}
+                onClick={() =>
+                  pilot
+                    ? location.assign("/account")
+                    : show({ type: "proposal" })
+                }
               >
                 <Plus size={16} />
                 Join or propose a community
