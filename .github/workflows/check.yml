@@ -28,8 +28,8 @@ jobs:
         with:
           version: 2.75.0
       - run: npm ci
-      - run: supabase start -x studio,edge-runtime,storage-api,imgproxy,realtime,logflare,vector,supavisor,postgres-meta
-      - run: supabase db reset --local && npm run pilot:env
+      - run: supabase start -x studio,edge-runtime,storage-api,imgproxy,realtime,logflare,vector,supavisor,postgres-meta >/dev/null 2>&1
+      - run: supabase db reset --local >/dev/null 2>&1 && npm run pilot:env && npm run pilot:logins
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:pilot

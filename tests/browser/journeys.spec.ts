@@ -53,14 +53,14 @@ test("borrower and lender accept a private agreement", async ({ page }) => {
   await open(page, "Offer a loan");
   await expect(page.getByText("Offer sent", { exact: true })).toBeVisible();
   await close(page);
-  await resident(page, "Priya Shah");
+  await resident(page, "Demo Borrower");
   await open(page, drill);
   await open(page, "Accept offer");
   await expect(
     page.getByRole("heading", { name: "Private agreement" }),
   ).toBeVisible();
   await close(page);
-  await resident(page, "Alex Morgan");
+  await resident(page, "Demo Lender");
   await open(page, drill);
   await page.getByLabel("Private handoff or start details").fill("Lobby");
   await open(page, "Start agreement");
@@ -68,7 +68,7 @@ test("borrower and lender accept a private agreement", async ({ page }) => {
 });
 test("quote a shelf job and accept as the customer", async ({ page }) => {
   await page.goto("/");
-  await resident(page, "Maya Chen");
+  await resident(page, "Demo Maker");
   const job = "A hand fitting two shelves";
   await open(page, job);
   await page
@@ -78,7 +78,7 @@ test("quote a shelf job and accept as the customer", async ({ page }) => {
   await open(page, "Send quote");
   await expect(page.getByText("Offer sent", { exact: true })).toBeVisible();
   await close(page);
-  await resident(page, "Sam Reed");
+  await resident(page, "Demo Customer");
   await open(page, job);
   await open(page, "Accept offer");
   await expect(

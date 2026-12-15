@@ -1,14 +1,14 @@
 import type { DatabaseSync } from "node:sqlite";
 export function seed(db: DatabaseSync) {
   const people = [
-    ["Alex Morgan", "AM", "Neighborhood resident · amateur gardener", "peach"],
-    ["Priya Shah", "PS", "Maple House resident · weekend maker", "lilac"],
-    ["Maya Chen", "MC", "Shelf fitting · furniture assembly", "mint"],
-    ["Juniper Café", "JC", "Local café · hosting space", "gold"],
-    ["Leo Rossi", "LR", "Jazz pianist · live performances", "rose"],
-    ["Robin Ellis", "RE", "Neighborhood steward · demo moderator", "blue"],
-    ["Jess Park", "JP", "Cedar House resident · book collector", "lilac"],
-    ["Sam Reed", "SR", "Street gardener · plant swaps", "mint"],
+    ["Demo Lender", "DL", "Neighborhood resident · amateur gardener", "peach"],
+    ["Demo Borrower", "DB", "Maple House resident · weekend maker", "lilac"],
+    ["Demo Maker", "DM", "Shelf fitting · furniture assembly", "mint"],
+    ["Demo Corner Café", "DC", "Local café · hosting space", "gold"],
+    ["Demo Pianist", "DP", "Jazz pianist · live performances", "rose"],
+    ["Demo Steward", "DS", "Neighborhood steward · demo moderator", "blue"],
+    ["Demo Reader", "DR", "Cedar House resident · book collector", "lilac"],
+    ["Demo Customer", "DC", "Street gardener · plant swaps", "mint"],
   ];
   people.forEach((p) =>
     db
@@ -36,7 +36,7 @@ export function seed(db: DatabaseSync) {
     1,
     "Event",
     "Jazz in the courtyard",
-    "Join pianist Leo Rossi for an intimate evening at Juniper Café. Grab a seat, bring a friend and help make the show happen.",
+    "Join pianist Demo Pianist for an intimate evening at Demo Corner Café. Grab a seat, bring a friend and help make the show happen.",
     time(-0.15),
   );
   db.prepare(
@@ -95,6 +95,6 @@ export function seed(db: DatabaseSync) {
     INSERT INTO agreements(post,helper,terms,price,status) VALUES(6,3,'Fit two pine shelves',6500,'Completed'),(7,3,'Return same afternoon',0,'Completed');
     INSERT INTO feedback(post,author,recipient,body,stars,approved,service) VALUES
     (6,1,3,'Both shelves are level and the price matched the quote.',5,1,'Hallway shelf fitting'),
-    (7,2,3,'Maya lent me her drill and showed me how to use it.',0,1,'Tool loan');
+    (7,2,3,'Demo Maker lent me her drill and showed me how to use it.',0,1,'Tool loan');
     INSERT INTO notes(post,author,body) VALUES(1,5,'Looking forward to playing for everyone!');`);
 }

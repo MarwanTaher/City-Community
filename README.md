@@ -1,6 +1,6 @@
 # On Our Block
 
-A local, interactive neighborhood bulletin for borrowing tools, finding paid help and organizing events. Explore Oakwood as eight fictional residents, organizers and service providers. The app starts with two buildings on Maple Street, a café show two pledges away from confirmation, and a neighbor profile with a thank-you and a verified service review.
+A local, interactive neighborhood bulletin for borrowing tools, finding paid help and organizing events. All seeded people, businesses and locations are fictional. Explore Oakwood as eight fictional residents, organizers and service providers. The app starts with two buildings on Maple Street, a café show two pledges away from confirmation, and a neighbor profile with a thank-you and a verified service review.
 
 ![The neighborhood bulletin on desktop](docs/desktop.webp)
 
@@ -19,17 +19,17 @@ npm run dev
 
 Open **http://127.0.0.1:3000**. The first request creates and seeds a local SQLite database at `.demo/community.sqlite`. Changes survive refreshes and server restarts. The app and artwork work locally after package installation. To restore the fixtures, stop the server, run `npm run db:reset`, then restart it.
 
-Use the avatar at the top right to switch demo identities. The default resident is Alex Morgan. The phone menu contains the feed, communities, inbox, profile and community shortcuts. [See the mobile interface](docs/mobile.webp).
+Use the avatar at the top right to switch demo identities. The default resident is Demo Lender. The phone menu contains the feed, communities, inbox, profile and community shortcuts. [See the mobile interface](docs/mobile.webp).
 
 ## Try three journeys
 
 | Journey | Try it |
 |---|---|
-| Borrow a drill | As Alex, open Priya’s drill request and offer a loan. Switch to Priya and accept it. As Alex, enter handoff details and start the agreement. As Priya, mark it returned. Alex confirms completion. Priya can send a thank-you that Alex approves on his profile. |
-| Hire a neighbor | As Maya Chen, open Sam’s shelf-fitting post and quote a price in PLN. Switch to Sam Reed to accept. Try proposing and declining a change, then start the work as Maya, propose completion and confirm as Sam. Sam can leave one paid-work review. |
-| Confirm an event | Open Jazz in the courtyard as Alex and pledge. Switch to Robin Ellis and pledge the sixth seat. The event confirms and attendees receive inbox updates. Juniper Café or Leo Rossi can cancel the event. |
+| Borrow a drill | As Demo Lender, open Demo Borrower’s drill request and offer a loan. Switch to Demo Borrower and accept it. As Demo Lender, enter handoff details and start the agreement. As Demo Borrower, mark it returned. Demo Lender confirms completion. Demo Borrower can send a thank-you that Demo Lender approves on his profile. |
+| Hire a neighbor | As Demo Maker, open Demo Customer’s shelf-fitting post and quote a price in PLN. Switch to Demo Customer to accept. Try proposing and declining a change, then start the work as Demo Maker, propose completion and confirm as Demo Customer. Demo Customer can leave one paid-work review. |
+| Confirm an event | Open Jazz in the courtyard as Demo Lender and pledge. Switch to Demo Steward and pledge the sixth seat. The event confirms and attendees receive inbox updates. Demo Corner Café or Demo Pianist can cancel the event. |
 
-Visit Maya’s profile from her feed card to see the separate thank-yous and paid reviews. Use **Request to message**, switch to Maya, and accept in Inbox. Communities lets residents propose a group or redeem a one-time invitation. Robin is the demo steward for proposals, invitation codes and private reports.
+Visit Demo Maker’s profile from her feed card to see the separate thank-yous and paid reviews. Use **Request to message**, switch to Demo Maker, and accept in Inbox. Communities lets residents propose a group or redeem a one-time invitation. Demo Steward is the demo steward for proposals, invitation codes and private reports.
 
 ## Implementation and verification
 
@@ -54,3 +54,7 @@ The check command runs TypeScript, database workflow tests and a production buil
 ## Path to a resident pilot
 
 The [implementation plan](IMPLEMENTATION_PLAN.md) describes the broader PostgreSQL/Supabase pilot. This demo uses SQLite and an identity switcher to make multi-person scenarios reproducible on one computer. Hosted authentication and MFA, production moderation and appeals staffing, backups and deletion policies, private file uploads and payment processing are outside the local demo. Payments are recorded as quotes only.
+
+## License
+
+[MIT License](LICENSE)

@@ -14,7 +14,8 @@
     "check": "next typegen && tsc --noEmit && npm test && npm run build",
     "test:e2e": "playwright test",
     "pilot:env": "node scripts/pilot-env.mjs",
-    "test:pilot": "playwright test --config playwright.pilot.config.ts"
+    "test:pilot": "playwright test --config playwright.pilot.config.ts",
+    "pilot:logins": "node scripts/pilot-logins.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
@@ -31,5 +32,6 @@
     "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
   },
-  "type": "module"
+  "type": "module",
+  "license": "MIT"
 }

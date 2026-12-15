@@ -2,7 +2,9 @@ node_modules/
 .next/
 .demo/
 *.tsbuildinfo
-.env*.local
+.env
+.env.*
+!.env.example
 test-results/
 playwright-report/
 supabase/.temp/

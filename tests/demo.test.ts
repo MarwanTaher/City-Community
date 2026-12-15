@@ -53,7 +53,7 @@ test("loan, bilateral change, return, private messages and approved thank-you", 
     assert.equal(snapshot(db, 3).messages.length, 0);
     doIt(2, "finish");
     doIt(1, "complete");
-    doIt(2, "feedback", { body: "Thanks Alex!" });
+    doIt(2, "feedback", { body: "Thanks Demo Lender!" });
     assert.equal(
       snapshot(db, 3).feedback.some((f) => f.post === 2),
       false,

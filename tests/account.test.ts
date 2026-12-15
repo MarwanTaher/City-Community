@@ -62,10 +62,10 @@ test("Step 2 and 3 Postgres access policies and workflows", async (t) => {
           (await workspace()).groups.map((g: { id: number }) => g.id),
           [2, 3],
         );
-        await manage("profile", { name: "Alex M", bio: "Local volunteer" });
+        await manage("profile", { name: "Demo Volunteer", bio: "Local volunteer" });
         await manage("organization", {
           org: 4,
-          name: "Juniper Café",
+          name: "Demo Corner Café",
           bio: "Hosted events",
         });
         await manage("service", {
@@ -74,7 +74,7 @@ test("Step 2 and 3 Postgres access policies and workflows", async (t) => {
           details: "Music venue",
         });
         await login(2);
-        assert.equal((await workspace(4)).actor.display_name, "Juniper Café");
+        assert.equal((await workspace(4)).actor.display_name, "Demo Corner Café");
         assert.equal((await workspace(4)).directory[0].services.length, 1);
         assert.equal((await workspace()).actor, null);
         await assert.rejects(manage("grant_manager", { org: 4, person: 3 }));

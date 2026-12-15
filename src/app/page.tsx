@@ -848,11 +848,11 @@ export default function Page() {
                     </div>
                     <h2>{feature.title}</h2>
                     <p>
-                      Live piano, good company, and a table at Juniper Café.
+                      Live piano, good company, and a table at Demo Corner Café.
                     </p>
                     <span className="eventDate">
                       <CalendarDays size={15} />
-                      {date(feature.starts_at)} <i /> Juniper Café
+                      {date(feature.starts_at)} <i /> Demo Corner Café
                     </span>
                     <button onClick={() => openPost(feature.id)}>
                       View event <ArrowUpRight size={16} />
@@ -860,7 +860,7 @@ export default function Page() {
                   </div>
                   <img
                     src="/juniper.webp"
-                    alt="Illustration of Juniper Café with a striped awning and a bicycle outside"
+                    alt="Illustration of Demo Corner Café with a striped awning and a bicycle outside"
                   />
                 </article>
               )}
